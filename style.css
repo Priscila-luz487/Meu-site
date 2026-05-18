@@ -23,10 +23,11 @@ header h1{
   margin: 0;
   font-size: 50px;
   font-family: 'orbitron', sans-serif;
+  animation: brilho 2s infinite;
 }
 
 header p{
-  margin: 10px ;
+  margin: 20px ;
   font-size: 20px;
   font-family: 'orbitron', sans-serif;
 }
@@ -76,11 +77,30 @@ nav a:hover{
 
 .banner h1{
   color: rgb(187, 255, 0);
-  font-size: 70px;
+  font-size: 50px;
   font-family: 'Orbitron', sans-serif;
   margin: 0;
+   animation: brilho 2s infinite;
 }
 
+@keyframes brilho{
+
+  0%{
+    text-shadow:0 0 5px #fff;
+  }
+
+  50%{
+    text-shadow:
+    0 0 10px #bbff00,
+    0 0 20px #bbff00,
+    0 0 40px #bbff00;
+  }
+
+  100%{
+    text-shadow:0 0 5px #fff;
+  }
+
+}
 .banner p{
   color: rgb(187, 255, 0);
   font-size: 40px;
@@ -88,9 +108,8 @@ nav a:hover{
   text-align: center;
 }
 
-main section, main aside {
-  scroll-margin-top: 200px; 
-  display: none;
+main section, main aside{
+  scroll-margin-top: 150px; 
   padding: 50px 40px;       
   margin-bottom: 100px;     
   background: #fff;        
@@ -98,14 +117,11 @@ main section, main aside {
   box-shadow: 0px 9px 9px #0000001a;
 }
 
-main section:target, main aside:target{
-  display: block;
-}
-
 h2{
   font-family: 'orbitron';
   font-size: 35px;
 }
+
 h3{
 font-family: 'orbitron';
 font-size: 26px;
@@ -173,18 +189,38 @@ section p{
   font-weight: bold;
 }
 
-aside {
-  display: flex;          
-  justify-content: center;            
+#extras{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:20px;
+  padding:40px;
 }
 
-.card {
-  flex: 250px;       
-  border: 4px solid #7818d2a8;
-  border-radius: 8px;
-  padding: 20px;
-  text-align: center;
-  box-shadow: 10px 2px 6px rgba(0,0,0,0.1);
+#extras h2{
+  width:100%;
+  text-align:center;
+  margin-bottom:40px;
+}
+
+.card{
+  width:300px;
+  height: 100%;
+  border: #6148b4 solid;
+  border-radius:8px;
+  overflow:hidden;
+  background:#fff;
+  text-align:center;
+  box-shadow:20px 10px rgba(0, 0, 0, 0.344);
+  transition: transform 0.3s;
+}
+
+.card:hover{
+   transform: scale(1.05);
+}
+.card img{
+  width:100%;
+  object-fit:cover;
 }
 
 .form-contato {
@@ -196,7 +232,6 @@ aside {
 }
 
 .form-contato label {
-  text-align: left;
   font-weight: bold;
   color: #540272;
  
@@ -206,8 +241,7 @@ aside {
 .form-contato textarea {
   width: 100%;             
   padding: 12px;
-  border: none;
-  border-radius: 5px;
+  border-radius: 6px;
   font-size: 16px;
   box-sizing: border-box;   
 }
@@ -234,29 +268,57 @@ aside {
 }
 
 footer p {
-  margin: 10px 0;
+  margin: 10px;
   text-align: center; 
 }
 
 footer {
   background: #dedbde;
   color: #120707;
-  padding: 40px 20px;
+  padding: 25px 20px;
   text-align: center; 
 }
 
-
 @media (max-width: 1024px) {
+
   main {
-    grid-template-columns: 1fr; 
-    padding: 20px;              
+    padding: 20px;             
   }
+ 
 }
 
 @media (max-width: 600px) {
-  main {
-    display: block;             
+  main {    
     padding: 10px;              
-    font-size: 16px;            
+    font-size: 14px;            
+  }
+  
+   header{
+    padding:15px 10px;
+  }
+
+  header h1{
+    font-size:28px;
+  }
+
+  header p{
+    font-size:14px;
+  }
+
+  nav ul{
+    gap:10px;
+    flex-wrap:wrap;
+  }
+
+  nav a{
+    font-size:14px;
+    padding:6px 8px;
+  }
+
+   #planos{
+   grid-template-columns: 1fr;
+  }
+   .card{
+    width:100%;
   }
 }
